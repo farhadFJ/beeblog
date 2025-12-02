@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="BeeBlog Bee">
+  <!-- Honeycomb Hex -->
+  <path d="M32 4 L54 16 V40 L32 52 L10 40 V16 Z" fill="#FACC15" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Bee -->
+  <g stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left wing -->
+    <path d="M26 22 C20 18, 12 19, 10 23 C8 27, 12 30, 18 30 C22 30, 25 28, 26 26 Z" fill="#FFFFFF"/>
+    <!-- Right wing -->
+    <path d="M38 22 C44 18, 52 19, 54 23 C56 27, 52 30, 46 30 C42 30, 39 28, 38 26 Z" fill="#FFFFFF"/>
+    <!-- Body -->
+    <ellipse cx="32" cy="32" rx="10" ry="7" fill="#111111"/>
+    <!-- Stripes -->
+    <rect x="24" y="29" width="16" height="2" fill="#FFD84D" stroke="none"/>
+    <rect x="23.5" y="32" width="17" height="2" fill="#FFD84D" stroke="none"/>
+    <rect x="24" y="35" width="16" height="2" fill="#FFD84D" stroke="none"/>
+    <!-- Head -->
+    <circle cx="22" cy="31.5" r="4" fill="#111111"/>
+    <circle cx="23.5" cy="30.5" r="1" fill="#FFFFFF" stroke="none"/>
+    <!-- Antennae -->
+    <path d="M20.5 28.5 C18.5 26.5, 18.8 24.8, 21 24"/>
+    <path d="M23.5 28.5 C26.5 26, 29.5 25.5, 33 26"/>
+    <!-- Stinger -->
+    <path d="M43 32 L47 30.8 L43 29.6 Z" fill="#111111"/>
+  </g>
+</svg>

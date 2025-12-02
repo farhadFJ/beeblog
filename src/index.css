@@ -1,0 +1,189 @@
+﻿
+@import "tailwindcss";
+
+@import "tw-animate-css";
+
+
+:root {
+  
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    --radius: 0.75rem;
+}
+
+    /* --- Light  --- */
+    :root[data-theme="bee-light"] {
+        --background: #f9fafb;
+        --foreground: #111827;
+        --card: #ffffff;
+        --card-foreground: #111827;
+        --popover: #ffffff;
+        --popover-foreground: #111827;
+        --primary: #eab308; 
+        --primary-foreground: #111827;
+        --secondary: #f3f4f6;
+        --secondary-foreground: #111827;
+        --muted: #eef2f6;
+        --muted-foreground: #6b7280;
+        --accent: #facc15;
+        --accent-foreground: #111827;
+        --destructive: #ef4444;
+        --destructive-foreground: #111827;
+        --border: #e5e7eb;
+        --input: #e5e7eb;
+        --ring: #facc15;
+
+        --sidebar: #ffffff;
+        --sidebar-foreground: #111827;
+        --sidebar-primary: var(--primary);
+        --sidebar-primary-foreground: var(--primary-foreground);
+        --sidebar-accent: var(--accent);
+        --sidebar-accent-foreground: var(--accent-foreground);
+        --sidebar-border: #e5e7eb;
+        --sidebar-ring: var(--ring);
+    }
+
+    /* --- Dark (Bee) — default --- */
+    :root,
+    :root[data-theme="bee-dark"] {
+        color-scheme: dark;
+        --background: #0a0a0a; 
+        --foreground: #f3f4f6; 
+
+        --card: #0f0f0f;
+        --card-foreground: #f3f4f6;
+        --popover: #0f0f0f;
+        --popover-foreground: #f3f4f6;
+        --primary: #facc15; 
+        --primary-foreground: #111827;
+        --secondary: #111315;
+        --secondary-foreground: #e5e7eb;
+        --muted: #0f1214;
+        --muted-foreground: #a3a3a3;
+        --accent: #eab308; 
+        --accent-foreground: #111827;
+        --destructive: #ef4444;
+        --destructive-foreground: #111827;
+        --border: #262626;
+        --input: #1f1f1f;
+        --ring: #facc15;
+
+        --sidebar: #111315;
+        --sidebar-foreground: #e5e7eb;
+        --sidebar-primary: var(--primary);
+        --sidebar-primary-foreground: var(--primary-foreground);
+        --sidebar-accent: var(--accent);
+        --sidebar-accent-foreground: var(--accent-foreground);
+        --sidebar-border: #262626;
+        --sidebar-ring: var(--ring);
+ 
+        --chart-1: #ffb703;
+        --chart-2: #38bdf8;
+        --chart-3: #a78bfa;
+        --chart-4: #22c55e;
+        --chart-5: #f472b6;
+    }
+
+
+@theme inline {
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    html, body, #root {
+        height: 100%;
+        width: 100%;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        margin: 0;
+    }
+
+    a {
+        @apply text-foreground/80 hover:text-foreground;
+        text-decoration: none;
+    }
+}
+
+
+@layer utilities {
+    .ring-brand {
+        --tw-ring-color: var(--ring);
+    }
+
+    .btn-primary {
+        @apply bg-primary text-primary-foreground hover:bg-accent focus-visible:ring-2 ring-brand;
+    }
+
+    .nav-active {
+        @apply bg-accent/20 text-foreground;
+    }
+
+    .nav-idle {
+        @apply text-muted-foreground hover:bg-muted;
+    }
+}
+
+@utility ring-brand {
+    --tw-ring-color: var(--ring);
+}
+
+@layer utilities {
+    .btn-primary {
+        @apply bg-primary text-primary-foreground hover:bg-accent focus-visible:ring-2 ring-brand;
+    }
+}
+
+.brand-first {
+    color: var(--foreground);
+}
+
+:root[data-theme="bee-dark"] .brand-first {
+    color: var(--primary);
+}
