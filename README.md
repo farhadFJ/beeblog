@@ -1,73 +1,67 @@
-# React + TypeScript + Vite
+﻿# BeeBlog (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern blogging app frontend built with **React + TypeScript + Vite**, **Tailwind + shadcn/ui**, **TanStack Router**, **TanStack Query**, **Jotai**, **Axios**, **MSW**, and **React Hook Form + Zod**.  
+The goal is a clean, testable, and extensible UI with a simple **Content Review** workflow (`draft → review → published`).
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Table of Contents
+- [Introduction](#introduction)
+- [Tech Stack](#tech-stack)
+- [Prerequisites](#prerequisites)
+- [Getting Started](#getting-started)
+  - [Installation](#installation)
+  - [Development](#development)
+  - [Build & Preview](#build--preview)
+- [Scripts](#scripts)
+- [API (Mocked via MSW)](#api-mocked-via-msw)
+- [Testing & Coverage](#testing--coverage)
+- [Project Structure](#project-structure)
+- [Configuration](#configuration)
+- [Contribute](#contribute)
+- [License](#license)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Introduction
+BeeBlog is a training project to practice modern frontend development.  
+It focuses on:
+- solid foundations (routing, forms, state management)
+- **Content Review** flow (mark for review, approve/reject, publish)
+- a pleasant developer experience (MSW, tests, coverage)
+- future-ready integration with real backends and CI/CD.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Tech Stack
+- **UI**: React 18, Tailwind CSS, shadcn/ui
+- **Routing**: TanStack Router
+- **State**: Jotai (global), TanStack Query (server state)
+- **Forms**: React Hook Form + Zod
+- **HTTP**: Axios
+- **Mock API**: MSW (Mock Service Worker)
+- **Build**: Vite
+- **Tests**: Vitest + @testing-library/react + happy-dom (v8 coverage)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Prerequisites
+- **Node**: LTS **20.19.0** or **≥ 22.12.0**
+- **npm** (bundled with Node)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+> Note: Vite 7 and @vitejs/plugin-react require the Node versions above.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Getting Started
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Installation
+```bash
+npm install
+
+npm run dev         # start dev server (Vite)
+npm run build       # production build
+npm run preview     # preview the production build
+npm run test        # run tests once (Vitest)
+npm run test:watch  # run tests in watch mode
+npm run coverage    # run tests with v8 coverage & thresholds
