@@ -46,9 +46,9 @@ function PostsPage() {
                             </div>
 
                             <div className="flex shrink-0 items-center gap-2">
-                                {/* Story CR-02: nur bei draft aktiv */}
+
                                 <SendForReviewButton id={p.id} status={p.status} />
-                                {/* weitere Actions (publish/reject) folgen in CR-04/05 */}
+ 
                             </div>
                         </div>
 
