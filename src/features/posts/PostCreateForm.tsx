@@ -86,7 +86,7 @@ export function PostCreateForm() {
                         <FormItem>
                             <FormLabel>Titel</FormLabel>
                             <FormControl>
-                                <Input placeholder="Beitrags Titel" {...field} />
+                                <Input placeholder="Beiträge Titel" {...field} />
                             </FormControl>
                             <FormMessage />
                         </FormItem>
@@ -100,7 +100,7 @@ export function PostCreateForm() {
                         <FormItem>
                             <FormLabel>Slug</FormLabel>
                             <FormControl>
-                                <Input placeholder="beitrags-slug" {...field} />
+                                <Input placeholder="beiträge-slug" {...field} />
                             </FormControl>
                             <FormMessage />
                         </FormItem>

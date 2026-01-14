@@ -1,4 +1,4 @@
-// src/features/posts/components/PostsFilters.tsx
+﻿// src/features/posts/components/PostsFilters.tsx
 import { useAtom } from "jotai"
 import { postsFilterAtom, DEFAULT_POSTS_FILTER } from "@/state/atoms"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -17,7 +17,7 @@ export function PostsFilters() {
                         setFilter({ ...filter, onlyPublished: Boolean(v) })
                     }
                 />
-                Nur ver&ouml;ffentlichte
+                Nur veröffentlichte
 
             </label>
 

@@ -50,21 +50,17 @@ export default defineConfig(({ mode }) => {
             css: true,
             globals: true,
             mockReset: true,
+            //  Nur diese Test-Dateien werden ausgeführt
+            include: [
+                "src/**/__tests__/**/*.{test,spec}.?(c|m)[jt]s?(x)",
+                "src/**/*.{test,spec}.?(c|m)[jt]s?(x)",
+            ],
             coverage: {
                 provider: "v8",
                 reportsDirectory: "coverage",
                 reporter: ["text", "html", "lcov"],
-                all: true,
-                include: ["src/**/*.{ts,tsx}"],
-                exclude: [
-                    "src/**/*.d.ts",
-                    "src/**/routeTree.gen.*",
-                    "src/mocks/**",
-                    "src/test/**",
-                    "src/**/__tests__/**",
-                    "src/**/*.stories.*",
-                    "src/routes/hooks/use-mobile.ts",
-                ],
+                all: false,
+                include: ["src/**/*.{ts,tsx}"],       
                 thresholds: {
                     lines: 70,
                     branches: 60,

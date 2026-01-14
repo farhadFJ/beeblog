@@ -1,6 +1,6 @@
-// src/components/layout/nav-items.ts
+﻿// src/components/layout/nav-items.ts
 import { FaHome, FaTags, FaUsers, FaRegCommentDots, FaChartBar } from "react-icons/fa"
-import { MdDashboardCustomize, MdArticle, MdAddBox, MdSettings } from "react-icons/md"
+import { MdDashboardCustomize, MdArticle, MdAddBox, MdSettings, MdRateReview } from "react-icons/md"
 export type AppPath =
     | "/"
     | "/dashboard"
@@ -11,6 +11,8 @@ export type AppPath =
     | "/users"
     | "/analytics"
     | "/settings"
+    | "/reviews"
+
 
 type IconType = React.ComponentType<React.SVGProps<SVGSVGElement> & {size?: number } >
 
@@ -23,8 +25,9 @@ export type NavItem = {
 export const APP_ITEMS_PRIMARY: NavItem[] = [
     { title: "Home", to: "/", icon: FaHome },
     { title: "Dashboard", to: "/dashboard", icon: MdDashboardCustomize },
-    { title: "Beitrags", to: "/posts", icon: MdArticle },
+    { title: "Beiträge", to: "/posts", icon: MdArticle },
     { title: "Neuen Beitrag", to: "/posts/new", icon: MdAddBox },
+    { title: "Review-Queue", to: "/reviews", icon: MdRateReview },
 ]
 
 export const APP_ITEMS_SECONDARY: NavItem[] = [

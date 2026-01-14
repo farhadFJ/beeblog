@@ -1,5 +1,6 @@
 import { atom } from 'jotai'
 import { atomWithStorage } from 'jotai/utils'
+import { PostStatus } from '../mocks/handlers'
 
 // Globale Suche (Navbar)
 export const searchAtom = atomWithStorage<string>("ui:search", "")

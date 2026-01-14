@@ -9,12 +9,14 @@ import { Button } from "@/components/ui/button"
 import { PostsFilters } from "../../features/posts/components/PostsFilters"
 import { StatusBadge } from "../../features/posts/components/StatusBadge"
 import { SendForReviewButton } from "../../features/posts/components/SendForReviewButton"
+import { PostReviewNote } from "../../features/posts/components/PostReviewNote"
+import { EditPostLink, DeletePostButton } from "@/features/posts/components/PostActions"
 
 export const Route = createFileRoute("/posts/")({
     component: PostsPage,
 })
 
-function PostsPage() {
+export function PostsPage() {
     const { data, isLoading, error } = usePosts()
     const [filter, setFilter] = useAtom(postsFilterAtom)
 
@@ -45,11 +47,19 @@ function PostsPage() {
                                 </div>
                             </div>
 
-                            <div className="flex shrink-0 items-center gap-2">
+                            <div className="flex flex-col gap-2">
 
-                                <SendForReviewButton id={p.id} status={p.status} />
- 
+                                <div className="flex shrink-0 items-center gap-2">
+                                    <SendForReviewButton id={p.id} status={p.status} />
+                                </div>
+
                             </div>
+
+                            <div className="flex flex-col gap-2">
+                                <EditPostLink id={p.id} />
+                                <DeletePostButton id={p.id} title={p.title} />
+                            </div>
+
                         </div>
 
                         <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
@@ -68,6 +78,15 @@ function PostsPage() {
                                 ))}
                             </div>
                         ) : null}
+                        <div className="flex  items-center ">
+                            {p.status === "draft" && p.reviewNote ? (
+                                <PostReviewNote data-testid={`review-note-${p.id}`}
+                                    note={p.reviewNote}
+                                    className="mt-2"
+                                    compact
+                                />
+                            ) : null}
+                        </div>
                     </li>
                 ))}
             </ul>

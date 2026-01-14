@@ -52,7 +52,6 @@ export function AppNav() {
             if (location.pathname === "/search") {
                 navigate({ to: "/search", search: { q: next } })
             }
-            // optional: Suchfeld fokussieren, damit Nutzer weiter tippen kann
             inputRef.current?.focus()
         }
         window.addEventListener("keydown", onKey)

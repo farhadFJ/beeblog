@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+ï»¿import { toast } from "sonner";
 import { useUpdatePost } from "../hooks";
 import { Button } from "../../../components/ui/button";
 
@@ -12,8 +12,8 @@ export function SendForReviewButton({ id, status, className }: Props) {
         mutate(
             { id, patch: { status: "review" } },
             {
-                onSuccess: () => toast.success("Beitrag wurde zur Prüfung gesendet."),
-                onError: () => toast.error("Fehler beim Senden des Beitrags zur Prüfung."),
+                onSuccess: () => toast.success("Beitrag wurde zur PrÃ¼fung gesendet."),
+                onError: () => toast.error("Fehler beim Senden des Beitrags zur PrÃ¼fung."),
             },
         )
     }
@@ -25,7 +25,7 @@ export function SendForReviewButton({ id, status, className }: Props) {
             disabled={disabled}
             className={className}
         >
-            Zur Prüfung senden
+            Zur PrÃ¼fung senden
         </Button>
     )
 }

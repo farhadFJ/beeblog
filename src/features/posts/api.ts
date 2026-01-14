@@ -1,6 +1,6 @@
 import { api } from "@/lib/api"
+import { PostStatus } from "../../mocks/handlers"
 
-export type PostStatus = "draft" | "review" | "published"
 
 export type PostModel = {
     id: string
@@ -12,6 +12,7 @@ export type PostModel = {
     reviewNote?: string
     tags?: string[]
     createdAt: string
+    updatedAt?: string
 }
 
 export type CreatePostDto = {
@@ -51,9 +52,21 @@ export async function createPost(input: CreatePostDto): Promise<PostModel> {
    return data      
 }
 
+// Teil-Update (PATCH)
 export async function updatePost(id: string, patch: UpdatePostDto): Promise<PostModel> {
     const { data } = await api.patch<PostModel>(`/posts/${id}`, patch)
     return data
+}
+
+// Vollständiges Ersetzen (PUT)
+export async function replacePost(id: string, payload: CreatePostDto): Promise<PostModel> {
+    const { data } = await api.put<PostModel>(`/posts/${id}`, payload)
+    return data
+}
+
+// Löschen
+export async function deletePost(id: string): Promise<void> {
+    await api.delete(`/posts/${id}`)
 }
 
 export const postActions = {

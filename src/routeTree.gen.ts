@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as UsersRouteImport } from './routes/users'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as CommentsRouteImport } from './routes/comments'
@@ -21,6 +22,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PostsIndexRouteImport } from './routes/posts/index'
 import { Route as PostsNewRouteImport } from './routes/posts/new'
 import { Route as PostsIdRouteImport } from './routes/posts/$id'
+import { Route as PostsIdEditRouteImport } from './routes/posts/$id.edit'
 
 const UsersRoute = UsersRouteImport.update({
   id: '/users',
@@ -35,6 +37,11 @@ const SettingsRoute = SettingsRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -82,6 +89,11 @@ const PostsIdRoute = PostsIdRouteImport.update({
   path: '/posts/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PostsIdEditRoute = PostsIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => PostsIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -90,12 +102,14 @@ export interface FileRoutesByFullPath {
   '/comments': typeof CommentsRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
+  '/reviews': typeof ReviewsRoute
   '/search': typeof SearchRoute
   '/settings': typeof SettingsRoute
   '/users': typeof UsersRoute
-  '/posts/$id': typeof PostsIdRoute
+  '/posts/$id': typeof PostsIdRouteWithChildren
   '/posts/new': typeof PostsNewRoute
   '/posts': typeof PostsIndexRoute
+  '/posts/$id/edit': typeof PostsIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -104,12 +118,14 @@ export interface FileRoutesByTo {
   '/comments': typeof CommentsRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
+  '/reviews': typeof ReviewsRoute
   '/search': typeof SearchRoute
   '/settings': typeof SettingsRoute
   '/users': typeof UsersRoute
-  '/posts/$id': typeof PostsIdRoute
+  '/posts/$id': typeof PostsIdRouteWithChildren
   '/posts/new': typeof PostsNewRoute
   '/posts': typeof PostsIndexRoute
+  '/posts/$id/edit': typeof PostsIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -119,12 +135,14 @@ export interface FileRoutesById {
   '/comments': typeof CommentsRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
+  '/reviews': typeof ReviewsRoute
   '/search': typeof SearchRoute
   '/settings': typeof SettingsRoute
   '/users': typeof UsersRoute
-  '/posts/$id': typeof PostsIdRoute
+  '/posts/$id': typeof PostsIdRouteWithChildren
   '/posts/new': typeof PostsNewRoute
   '/posts/': typeof PostsIndexRoute
+  '/posts/$id/edit': typeof PostsIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -135,12 +153,14 @@ export interface FileRouteTypes {
     | '/comments'
     | '/dashboard'
     | '/login'
+    | '/reviews'
     | '/search'
     | '/settings'
     | '/users'
     | '/posts/$id'
     | '/posts/new'
     | '/posts'
+    | '/posts/$id/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -149,12 +169,14 @@ export interface FileRouteTypes {
     | '/comments'
     | '/dashboard'
     | '/login'
+    | '/reviews'
     | '/search'
     | '/settings'
     | '/users'
     | '/posts/$id'
     | '/posts/new'
     | '/posts'
+    | '/posts/$id/edit'
   id:
     | '__root__'
     | '/'
@@ -163,12 +185,14 @@ export interface FileRouteTypes {
     | '/comments'
     | '/dashboard'
     | '/login'
+    | '/reviews'
     | '/search'
     | '/settings'
     | '/users'
     | '/posts/$id'
     | '/posts/new'
     | '/posts/'
+    | '/posts/$id/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -178,10 +202,11 @@ export interface RootRouteChildren {
   CommentsRoute: typeof CommentsRoute
   DashboardRoute: typeof DashboardRoute
   LoginRoute: typeof LoginRoute
+  ReviewsRoute: typeof ReviewsRoute
   SearchRoute: typeof SearchRoute
   SettingsRoute: typeof SettingsRoute
   UsersRoute: typeof UsersRoute
-  PostsIdRoute: typeof PostsIdRoute
+  PostsIdRoute: typeof PostsIdRouteWithChildren
   PostsNewRoute: typeof PostsNewRoute
   PostsIndexRoute: typeof PostsIndexRoute
 }
@@ -207,6 +232,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -272,8 +304,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PostsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/posts/$id/edit': {
+      id: '/posts/$id/edit'
+      path: '/edit'
+      fullPath: '/posts/$id/edit'
+      preLoaderRoute: typeof PostsIdEditRouteImport
+      parentRoute: typeof PostsIdRoute
+    }
   }
 }
+
+interface PostsIdRouteChildren {
+  PostsIdEditRoute: typeof PostsIdEditRoute
+}
+
+const PostsIdRouteChildren: PostsIdRouteChildren = {
+  PostsIdEditRoute: PostsIdEditRoute,
+}
+
+const PostsIdRouteWithChildren =
+  PostsIdRoute._addFileChildren(PostsIdRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -282,10 +332,11 @@ const rootRouteChildren: RootRouteChildren = {
   CommentsRoute: CommentsRoute,
   DashboardRoute: DashboardRoute,
   LoginRoute: LoginRoute,
+  ReviewsRoute: ReviewsRoute,
   SearchRoute: SearchRoute,
   SettingsRoute: SettingsRoute,
   UsersRoute: UsersRoute,
-  PostsIdRoute: PostsIdRoute,
+  PostsIdRoute: PostsIdRouteWithChildren,
   PostsNewRoute: PostsNewRoute,
   PostsIndexRoute: PostsIndexRoute,
 }
